@@ -3,7 +3,6 @@ import Button from "react-bootstrap/Button";
 import CardBS from "react-bootstrap/Card";
 import RecipenestImg from "../assets/Recipenest.png";
 import StudentCourseImg from "../assets/StudentCourseManagementSystem.jpg";
-import TakboLipaImg from "../assets/TakboLipa.jpg";
 
 function ProjectCard({ image, title, description, onViewDetails }) {
   return (
@@ -93,4 +92,4 @@ function ProjectCard({ image, title, description, onViewDetails }) {
   );
 }
 
-export { ProjectCard, RecipenestImg, StudentCourseImg, TakboLipaImg };
+export { ProjectCard, RecipenestImg, StudentCourseImg };

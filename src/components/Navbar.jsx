@@ -1,23 +1,24 @@
-import React from "react";
-import { Navbar, Nav, Container } from "react-bootstrap";
+const links = [
+  ['About', '#about'],
+  ['Featured', '#featured'],
+  ['Projects', '#projects'],
+  ['Skills', '#skills'],
+  ['Links', '#links'],
+]
 
-function AppNavbar() {
+export default function AppNavbar() {
   return (
-    <Navbar bg="light" expand="lg" fixed="top" className="shadow-sm">
-      <Container>
-        <Navbar.Brand href="#hero">John Lowell Prado</Navbar.Brand>
-        <Navbar.Toggle aria-controls="basic-navbar-nav" />
-        <Navbar.Collapse id="basic-navbar-nav">
-          <Nav className="ml-auto">
-            <Nav.Link href="#hero">Home</Nav.Link>
-            <Nav.Link href="#about">About</Nav.Link>
-            <Nav.Link href="#projects">Projects</Nav.Link>
-            <Nav.Link href="#contact">Contact Me</Nav.Link>
-          </Nav>
-        </Navbar.Collapse>
-      </Container>
-    </Navbar>
-  );
+    <header className="rt-nav">
+      <div className="rt-nav-inner">
+        <a href="#hero" className="rt-logo" aria-label="Back to top">JLP</a>
+        <nav aria-label="Main">
+          <ul>
+            {links.map(([label, href]) => (
+              <li key={href}><a href={href}>{label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+  )
 }
-
-export default AppNavbar;
