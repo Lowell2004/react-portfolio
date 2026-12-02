@@ -56,9 +56,13 @@ const projectDetails = [
   },
 ];
 
-// Add your resume link here (a URL, or a file in the public folder like "/resume.pdf").
-// While it is empty, the Resume tile shows as "coming soon".
-const RESUME_URL = "";
+// While no resume is found, the Resume tile shows as "Coming Soon".
+// Finds the PDF you put in src/assets automatically (any file name ending in .pdf).
+// Or paste a link here instead, for example a Google Drive link.
+const resumeFiles = Object.values(
+  import.meta.glob("./assets/*.{pdf,PDF}", { eager: true, query: "?url", import: "default" })
+);
+const RESUME_URL = resumeFiles[0] || "";
 
 const links = [
   { label: "GitHub", value: "github.com/Lowell2004", href: "https://github.com/Lowell2004", tone: "pink", external: true },
